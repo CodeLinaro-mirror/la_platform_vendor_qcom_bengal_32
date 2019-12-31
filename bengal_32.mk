@@ -66,6 +66,10 @@ TARGET_USES_QCOM_BSP := false
 # RRO configuration
 TARGET_USES_RRO := true
 
+#Binder size property
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.mediacodec.binder.size=256
+
 ###########
 #QMAA flags starts
 ###########
