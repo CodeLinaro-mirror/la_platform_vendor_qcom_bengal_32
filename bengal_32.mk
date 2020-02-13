@@ -6,11 +6,7 @@ ENABLE_AB ?= true
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
-
-SHIPPING_API_LEVEL ?= 29
-ifeq ($(SHIPPING_API_LEVEL),29)
-   PRODUCT_SHIPPING_API_LEVEL := 29
-endif
+PRODUCT_SHIPPING_API_LEVEL ?= 29
 
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
