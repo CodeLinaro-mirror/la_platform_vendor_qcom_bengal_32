@@ -82,6 +82,8 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
+TARGET_DEFINES_DALVIK_HEAP := true
+
 $(call inherit-product, device/qcom/qssi_32/common.mk)
 # Temporary bring-up config <--
 
@@ -230,6 +232,10 @@ PRODUCT_BOOT_JARS += tcmiface
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
+
+# Property to disable ZSL mode
+PRODUCT_PROPERTY_OVERRIDES += \
+    camera.disable_zsl_mode=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
