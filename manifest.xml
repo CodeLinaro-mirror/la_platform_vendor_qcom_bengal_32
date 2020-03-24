@@ -703,17 +703,14 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     </hal>
     <!--ANT-->
 
-    <!-- Neural Network HAL -->
+    <!-- Camera PostProcessing service -->
     <hal format="hidl">
-        <name>android.hardware.neuralnetworks</name>
+        <name>vendor.qti.hardware.camera.postproc</name>
         <transport>hwbinder</transport>
-        <version>1.2</version>
+        <version>1.0</version>
         <interface>
-            <name>IDevice</name>
-            <instance>qti-default</instance>
-            <instance>qti-dsp</instance>
-            <instance>qti-gpu</instance>
-            <instance>qti-hta</instance>
+            <name>IPostProcService</name>
+            <instance>camerapostprocservice</instance>
         </interface>
     </hal>
 </manifest>
