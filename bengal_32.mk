@@ -91,15 +91,14 @@ TARGET_DEFINES_DALVIK_HEAP := true
 $(call inherit-product, device/qcom/qssi_32/common.mk)
 # Temporary bring-up config <--
 
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
-
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
 # Temporary bring-up config <--
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapstartsize=8m \
-     dalvik.vm.heapsize=512m \
+     dalvik.vm.heapsize=256m \
+     dalvik.vm.heapgrowthlimit=128m \
      dalvik.vm.heaptargetutilization=0.75 \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
@@ -200,15 +199,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service \
-
-#
-# system prop for opengles version
-#
-# 196608 is decimal for 0x30000 to report version 3
-# 196609 is decimal for 0x30001 to report version 3.1
-# 196610 is decimal for 0x30002 to report version 3.2
-PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196610
 
 # Audio configuration file
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
