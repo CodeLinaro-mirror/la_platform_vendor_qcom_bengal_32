@@ -31,18 +31,12 @@ endif
 ifeq ($(KERNEL_DEFCONFIG),)
      KERNEL_DEFCONFIG := vendor/bengal_defconfig
 endif
+
 include device/qcom/kernelscripts/kernel_definitions.mk
 
 #----------------------------------------------------------------------
 # Copy additional target-specific files
 #----------------------------------------------------------------------
-include $(CLEAR_VARS)
-LOCAL_MODULE       := vold.fstab
-LOCAL_MODULE_TAGS  := optional
-LOCAL_MODULE_CLASS := ETC
-LOCAL_SRC_FILES    := $(LOCAL_MODULE)
-include $(BUILD_PREBUILT)
-
 include $(CLEAR_VARS)
 LOCAL_MODULE       := init.target.rc
 LOCAL_MODULE_TAGS  := optional
@@ -86,6 +80,8 @@ LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
 endif
 
+include device/qcom/vendor-common/MergeConfig.mk
+
 #----------------------------------------------------------------------
 # Radio image
 #----------------------------------------------------------------------
@@ -104,6 +100,6 @@ include device/qcom/wlan/bengal/AndroidBoardWlan.mk
 endif
 
 #----------------------------------------------------------------------
-# extra images
+# Configs common to AndroidBoard.mk for all targets
 #----------------------------------------------------------------------
-include device/qcom/common/generate_extra_images.mk
+include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
