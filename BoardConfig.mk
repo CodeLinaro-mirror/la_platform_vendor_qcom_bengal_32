@@ -154,6 +154,8 @@ ADD_RADIO_FILES := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
+#flag for qspm compilation
+TARGET_USES_QSPM := true
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     ifeq (,$(findstring perf_defconfig, $(KERNEL_DEFCONFIG)))
