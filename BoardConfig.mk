@@ -29,6 +29,8 @@ BOARD_PRESIL_BUILD := true
 
 USE_OPENGL_RENDERER := true
 
+TARGET_HW_DISK_ENCRYPTION :=true
+
 #Enable dtb in boot image and boot image header version 2 support.
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 # Set Header version for bootimage
